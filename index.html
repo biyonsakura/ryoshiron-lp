@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name='robots' content='noindex, nofollow'>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>量子論をつかって人生をひらく 3ヶ月実践チャレンジ</title>
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F2F4F8;
+      --navy-deep: #182540;
+      --navy-mid: #2B3E63;
+      --gold: #B8924A;
+      --gold-light: #F7F1E3;
+      --text-main: #2C313A;
+      --text-sub: #5A6270;
+      --border-light: #E4E7EE;
+      --tbd-bg: #FFF7DB;
+      --tbd-text: #8A6500;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.95;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      background: linear-gradient(155deg, rgba(22, 34, 59, 0.52) 0%, rgba(24, 37, 64, 0.72) 100%), url("images/lp_hero_wave.jpg") center/cover no-repeat;
+      color: #FFFFFF;
+      padding: 72px 24px 68px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 146, 74, 0.18) 0%, rgba(184, 146, 74, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+      color: #F4E7C8;
+      font-size: 13px;
+      padding: 5px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      font-size: clamp(26px, 4.8vw, 38px);
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: #E5E9F2;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #C9A45C 0%, #A98138 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 18px 44px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 共通セクション */
+    section {
+      padding: 68px 0;
+    }
+
+    .bg-white {
+      background-color: var(--bg-white);
+    }
+
+    .bg-soft {
+      background-color: var(--bg-soft);
+    }
+
+    .section-label {
+      display: block;
+      text-align: center;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2.section-title {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: clamp(22px, 3.6vw, 28px);
+      color: var(--navy-deep);
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 36px;
+    }
+
+    .prose p {
+      margin-bottom: 22px;
+    }
+
+    .prose-center {
+      text-align: center;
+    }
+
+    /* 箇条書きカード */
+    .check-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin: 28px 0;
+      box-shadow: 0 4px 16px rgba(24, 37, 64, 0.04);
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 14px;
+    }
+
+    .check-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .highlight-msg {
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      padding: 20px 24px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 28px;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    /* 問いセクション */
+    .question-section {
+      background: linear-gradient(180deg, #F5F6FA 0%, #FAF9F6 100%);
+      text-align: center;
+    }
+
+    .question-card {
+      background: var(--bg-white);
+      border-radius: 16px;
+      padding: 40px 28px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 6px 24px rgba(24, 37, 64, 0.05);
+    }
+
+    .question-big {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: clamp(19px, 3vw, 23px);
+      color: var(--navy-deep);
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    /* 再定義ボックス */
+    .redefine-box {
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 32px 28px;
+      margin: 28px 0;
+      text-align: center;
+    }
+
+    .redefine-box p {
+      margin-bottom: 12px;
+      color: #E5E9F2;
+    }
+
+    .redefine-box strong {
+      color: #F4E0B5;
+      font-size: 19px;
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* Before / After */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .ba-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ba-card {
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+
+    .ba-before {
+      background: #F1F2F5;
+      border: 1px solid #DCDEE5;
+    }
+
+    .ba-after {
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(184, 146, 74, 0.12);
+    }
+
+    .ba-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .ba-before .ba-badge {
+      background: #D8DCE3;
+      color: #4A5160;
+    }
+
+    .ba-after .ba-badge {
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .ba-card ul {
+      list-style: none;
+    }
+
+    .ba-card li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .ba-card li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* プログラム概要・ステップ */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-item {
+      background: var(--bg-soft);
+      padding: 18px 20px;
+      border-radius: 10px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .step-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-left: 5px solid var(--navy-mid);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+
+    .step-month {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+    }
+
+    /* プロフィール */
+    .profile-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-top: 40px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 600px) {
+      .profile-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      border: 2px dashed #BCC4D4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* 実績・声 */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: "Hiragino Mincho ProN", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--navy-deep);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .voice-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .voice-text {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .voice-meta {
+      font-size: 13px;
+      color: var(--text-sub);
+      text-align: right;
+    }
+
+    /* Q&A */
+    .qa-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .qa-a {
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    /* 募集要項 */
+    .offer-card {
+      background: var(--bg-white);
+      border: 2px solid var(--navy-deep);
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 12px 32px rgba(24, 37, 64, 0.08);
+    }
+
+    .offer-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+    }
+
+    .offer-table th,
+    .offer-table td {
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+    }
+
+    .offer-table th {
+      width: 32%;
+      color: var(--navy-deep);
+      font-weight: 700;
+    }
+
+    .price-big {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .tbd-tag {
+      display: inline-block;
+      background: var(--tbd-bg);
+      color: var(--tbd-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .cta-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .lp-visual {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 0 auto 32px;
+      display: block;
+      box-shadow: 0 10px 28px rgba(24, 37, 64, 0.08);
+      border: 1px solid var(--border-light);
+    }
+
+    footer {
+      background: var(--navy-deep);
+      color: #B4BED2;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ファーストビュー -->
+  <header class="hero">
+    <div class="container">
+      <span class="hero-badge">アートシフトの仲間限定・クローズド案内</span>
+      <h1>量子論をつかって人生をひらく<br>3ヶ月実践チャレンジ</h1>
+      <p class="hero-sub">〜毎瞬の認知を変え、自分の天才性を生きる実践コミュニティ〜</p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">期間：2027年1月〜3月（全12週）</div>
+        <div class="hero-meta-item">配信：週2回 × 90分（アーカイブ見放題）</div>
+        <div class="hero-meta-item">1月スタート期間限定・人数で特別企画が解放</div>
+      </div>
+
+      <a href="#apply" class="btn-primary">募集要項・お申し込みへ</a>
+    </div>
+  </header>
+
+  <!-- 1. 共感 -->
+  <section>
+    <div class="container prose">
+      <span class="section-label">01 / Sympathy</span>
+      <h2 class="section-title">知識は増えたのに、日常に戻ると<br>また振り回されてしまうことはありませんか？</h2>
+
+      <p>アートシフトで大切なことを学んで、<br>「なるほど！」と腑に落ちた瞬間はたくさんある。</p>
+      <p>練習会に出ると前向きな気持ちになれるし、<br>自分の可能性も感じられる。</p>
+      <p>それなのに。<br>日常の暮らしや仕事に戻ると、こんなことを感じることはありませんか？</p>
+
+      <div class="check-box">
+        <ul class="check-list">
+          <li>目の前の出来事や、身近な人の機嫌に、つい心が揺れてしまう</li>
+          <li>「ある」を見ようと思っているのに、気がつくと「足りない」「まだできていない」に意識が向いている</li>
+          <li>相手を信じたいと思いながら、ついアドバイスや口出しをして、あとでどっと疲れてしまう</li>
+          <li>「人生のリモコン」や「周波数」の話に納得したのに、一人になると元の思考パターンに戻ってしまう</li>
+        </ul>
+      </div>
+
+      <p>「もっと練習しなきゃ」<br>「私の意識の持ち方が、まだ足りないのかな」</p>
+      <p>そんなふうに、心のどこかで自分を責めてしまうこともあるかもしれません。</p>
+
+      <div class="highlight-msg">
+        でも、それは。<br>
+        あなたの努力や能力が足りないからではありません。
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 問い -->
+  <section class="question-section">
+    <div class="container prose">
+      <span class="section-label">02 / Question</span>
+      <div class="question-card">
+        <p>今必要なのは、気合を入れて<br>「もっと頑張ること」ではないと、私たちは思っています。</p>
+        <p>なぜなら、頭で理解することと、<br>毎日の中で自然にその「在り方」でいられることは、<br>まったく別の力だからです。</p>
+        <p>少しだけ立ち止まって、ご自身に聞いてみてください。</p>
+        <p class="question-big">
+          もし、言葉で誰かを説得しなくても、<br>
+          あなたの在り方だけで場の空気が穏やかに変わっていくとしたら。<br><br>
+          これからの3ヶ月間、<br>
+          あなたはどんな周波数で毎日を過ごしたいですか？
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 未来からの逆算 -->
+  <section class="bg-white">
+    <div class="container prose">
+      <span class="section-label">03 / Vision</span>
+      <h2 class="section-title">「やり方」ではなく「周波数と観測」から逆算すると、<br>日常は静かに変わり始めます</h2>
+      <img src="images/lp_vision_ripple.jpg" alt="静かな水面に広がる光の波紋" class="lp-visual">
+
+      <div class="redefine-box">
+        <p>この『量子論をつかって人生をひらく 3ヶ月実践チャレンジ』は、<br>単なる「量子論の知識を学ぶ講座」ではありません。</p>
+        <strong>この3ヶ月でつくるのは、<br>「知っている」を「毎日の当たり前の周波数」へ落とし込む実践の場です。</strong>
+      </div>
+
+      <p>量子論の視点では、私たちが意識を向けた可能性が、目の前の現実として確定していきます。</p>
+      <p>つまり、先に「3ヶ月後、こんな自分で在りたい」という未来を決め、<br>そこから逆算して、日々の小さな観測と実験を重ねていく。</p>
+      <p>そうすることで、アートシフトで学んだ「毎瞬の認知を変える」「自分の天才性を生きる（5次元ゴール）」という世界観が、机上の知識ではなく、毎日の体感として根づいていきます。</p>
+      <p>目指すのは、無理に目立つことでも、力づくで人を動かすことでもありません。<br>自分の中心（ゼロポイント）を調えることで、そこにいる人たちが本来の力を自然と発揮してしまう——そんな「場をひらく人」としての生き方を、3ヶ月かけて育てていきます。</p>
+    </div>
+  </section>
+
+  <!-- 4. Before / After -->
+  <section class="bg-soft">
+    <div class="container">
+      <span class="section-label">04 / Transformation</span>
+      <h2 class="section-title">この3ヶ月で変わる、あなたの毎日</h2>
+
+      <div class="ba-grid">
+        <div class="ba-card ba-before">
+          <span class="ba-badge">BEFORE</span>
+          <ul>
+            <li>周囲の空気や相手の反応に、無意識に引っ張られて疲れる</li>
+            <li>「頭ではわかっているのに動けない」と自分を責めてしまう</li>
+            <li>相手を変えよう・助けようと力んで、空回りすることがある</li>
+            <li>学びを実践しようとしても、一人だと数日で日常に埋もれてしまう</li>
+          </ul>
+        </div>
+        <div class="ba-card ba-after">
+          <span class="ba-badge">AFTER</span>
+          <ul>
+            <li>感情が揺れる瞬間があっても、自分で気づいて静かな中心へ戻れる</li>
+            <li>言葉でコントロールせず、自分の周波数を調えることで場が自然に動く</li>
+            <li>「ない」ではなく「すでに在る可能性」を観測するクセが定着する</li>
+            <li>仲間とシェアしながら、毎日を「現実創造の実験室」として楽しめる</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 内容（プログラムの中身） -->
+  <section class="bg-white">
+    <div class="container">
+      <span class="section-label">05 / Program</span>
+      <h2 class="section-title">週2回×90分。<br>たかこさんの「情報場」に触れ続ける3ヶ月</h2>
+      <img src="images/lp_community_resonance.jpg" alt="光と波が共鳴し合うコミュニティのイメージ" class="lp-visual" style="background:#FAF9F6;">
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-label">開催期間</div>
+          <div class="summary-val">2027年1月〜3月（全12週）</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">配信頻度・時間</div>
+          <div class="summary-val">週2回 × 各90分（Zoom） <span class="tbd-tag">曜日・時間 要確認</span></div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">視聴スタイル</div>
+          <div class="summary-val">リアルタイム自由参加・耳だけ参加も歓迎</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">アーカイブ・循環</div>
+          <div class="summary-val">全回見放題 ＋ アウトプットスレッド</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-month">1ヶ月目（第1〜4週）</div>
+        <div class="step-title">内側の調律 —— 自分という「ゼロポイント」を確立する</div>
+        <p>外側の出来事や他人の感情に振り回される「反応する状態」を抜け出し、自分の周波数をニュートラルに整える土台をつくります。（観測者の自覚／身体と感情のクリアリング／ジャッジを手放す／本音と周波数の統合）</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-month">2ヶ月目（第5〜8週）</div>
+        <div class="step-title">他者との共鳴 —— 「変えようとしない」関わり方へ</div>
+        <p>自分自身の周波数を調えることで、相手や人間関係が自然と同調して変わっていく体験を重ねます。（相手の可能性を観測する／思考と感情のフォトン／過去から現在への周波数シフト／相手が自ら答えを見つける場の保持）</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-month">3ヶ月目（第9〜12週）</div>
+        <div class="step-title">場の統御と開花 —— 「場をひらく人」として生きる</div>
+        <p>家族・職場・コミュニティなど、空間全体のエネルギーを穏やかに調律し、共創を起こす在り方を定着させます。（場の空気を捉える／自らが音叉になる／意図を重ねる共創／天才性を生き、場をひらき続ける日常へ）</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-photo">講師写真<br>（後日挿入）</div>
+        <div>
+          <div class="profile-name">神代 敬子（たかこ）</div>
+          <div class="profile-role">アートシフト 理事 ／ 栄養学・体質改善指導歴40年 <span class="tbd-tag">経歴詳細 要確認</span></div>
+          <p style="font-size: 15px;">「量子論は、特別な人だけの難しい学問ではありません。自分の周波数をちょっと調えるだけで、毎日の見え方も、人との関わり方も、驚くほど優しく変わっていきます。アートシフトで同じ学びを共有している仲間だからこそ、この3ヶ月を一緒に実験し、楽しみながら人生をひらいていけたら嬉しいです。」<span class="tbd-tag">メッセージ仮案</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 参加者の声 -->
+  <section class="bg-soft">
+    <div class="container">
+      <span class="section-label">06 / Voice</span>
+      <h2 class="section-title">第1回無料座談会には、<br>こんなお声が届いています</h2>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">座談会の満足度<br>（大変満足11名・満足4名）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">次回への参加意向<br>（参加者15名全員）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">実践コミュニティへの関心<br>（15名全員が関心あり）</div>
+        </div>
+      </div>
+
+      <div class="voice-card">
+        <p class="voice-text">「『ないない』と思うから『ない』現実を見続けるということが腑に落ちました」</p>
+        <div class="voice-meta">アートシフト6期 受講生</div>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「量子論について初めて聞きましたが、とてもわかりやすく、特に自分の波長と合うものだけをキャッチしているということがなるほどと思いました」</p>
+        <div class="voice-meta">アートシフト7期 受講生</div>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「周波数の波だから、お互い影響し合うことが1番腑に落ちました！」</p>
+        <div class="voice-meta">アートシフト7期 受講生</div>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「量子論と耳にはするものの何も分からない状態で参加し、分かりやすくご説明いただき率直に『面白い！もっと知りたい！今後の人生に活かしたい！』と感じとてもワクワクしました」</p>
+        <div class="voice-meta">アートシフト7期 受講生</div>
+      </div>
+      <div class="voice-card">
+        <p class="voice-text">「そもそもの基本を知らない私でも、分かりやすく引き込まれる講座でした。めちゃくちゃ勉強になりました！」</p>
+        <div class="voice-meta">アートシフト8期 受講生</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Q&A -->
+  <section class="bg-white">
+    <div class="container">
+      <span class="section-label">07 / Q&amp;A</span>
+      <h2 class="section-title">ご参加前のよくあるご質問</h2>
+
+      <div class="qa-item">
+        <div class="qa-q">Q. 量子論の知識がまったくありませんが、ついていけますか？</div>
+        <div class="qa-a">A. はい、まったく問題ありません。第1回座談会でも「初めて聞いたけれどとても分かりやすかった」というお声を多くいただいています。難しい数式ではなく、日常の感覚に落とし込んでお伝えします。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q. 週2回・90分すべてにリアルタイムで参加できないと意味がないでしょうか？</div>
+        <div class="qa-a">A. ご安心ください。毎回アーカイブ動画を残しますので、ご自身のタイミングで何度でもご覧いただけます。また、家事や移動中の「耳だけ参加」も大歓迎です。アウトプットスレッドを通じて、アーカイブ参加の方も仲間の輪に加われます。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q. どんな人に向いていますか？逆に合わない人はいますか？</div>
+        <div class="qa-a">A. 「学んだことを自分の暮らしや人間関係の中で試してみたい」「仲間と一緒に実験しながら変化を楽しみたい」という方にぴったりです。反対に、「知識を聞いて満足したい」「誰かに変えてもらいたい」という受け身の姿勢の方には合わないかもしれません。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q. お支払い方法について教えてください。</div>
+        <div class="qa-a">A. <span class="tbd-tag">要確認：銀行振込／クレジットカード／分割払いの可否を記載</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. お申し込み案内 -->
+  <section id="apply" class="bg-soft">
+    <div class="container">
+      <span class="section-label">08 / Application</span>
+      <h2 class="section-title">2027年1月、同じ方向を向く仲間と<br>「人生のリモコン」を握り直しませんか？</h2>
+
+      <!-- 人数に応じて広がる特別企画 -->
+      <div class="offer-card" style="margin-bottom: 28px; border-color: var(--gold); background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);">
+        <span class="section-label" style="margin-bottom: 6px;">Special Milestone</span>
+        <h3 style="text-align: center; color: var(--navy-deep); font-size: 20px; margin-bottom: 12px;">仲間が集まるほど、できることが増える共創スタイル</h3>
+        <p style="text-align: center; font-size: 15px; color: var(--text-sub); margin-bottom: 24px;">参加する仲間が増えて場の共鳴が大きくなるほど、みんなで体験できる実験や特別企画がステップアップしていきます。</p>
+
+        <div class="step-card" style="border-left-color: var(--navy-mid); margin-bottom: 14px;">
+          <div class="step-month">STEP 1：20名 達成で解放</div>
+          <div class="step-title" style="font-size: 16px; margin-bottom: 4px;"><span class="tbd-tag">要確認：20名達成時の特別企画</span></div>
+          <p style="font-size: 14px; color: var(--text-sub);">仲間の共鳴が広がり、実験のバリエーションがさらに豊かになります。</p>
+        </div>
+
+        <div class="step-card" style="border-left-color: var(--gold); margin-bottom: 0; background: var(--gold-light);">
+          <div class="step-month">STEP 2：30名 達成で解放</div>
+          <div class="step-title" style="font-size: 16px; margin-bottom: 4px;"><span class="tbd-tag">要確認：例）高級ドライヤーを使った遠隔・量子もつれ実験など</span></div>
+          <p style="font-size: 14px; color: var(--text-main);">30名の仲間全員を巻き込んで行う、このチャレンジ最大の特別実験企画です。</p>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <table class="offer-table">
+          <tr>
+            <th>プログラム名</th>
+            <td>量子論をつかって人生をひらく 3ヶ月実践チャレンジ<br><small style="color: var(--text-sub);">〜毎瞬の認知を変え、自分の天才性を生きる実践コミュニティ〜</small></td>
+          </tr>
+          <tr>
+            <th>開催期間</th>
+            <td>2027年1月〜3月（3ヶ月間・全12週）</td>
+          </tr>
+          <tr>
+            <th>配信形式</th>
+            <td>週2回 × 90分（Zoomオンライン）／アーカイブ見放題</td>
+          </tr>
+          <tr>
+            <th>募集対象</th>
+            <td>アートシフトの仲間（クローズド募集）</td>
+          </tr>
+          <tr>
+            <th>参加費</th>
+            <td><span class="price-big">39,000円</span>（税込）</td>
+          </tr>
+          <tr>
+            <th>募集期間</th>
+            <td><span class="tbd-tag">要確認：〇月〇日〜〇月〇日</span><br><small style="color: var(--text-sub);">※1月スタート期間限定の募集となります（期間終了後の途中参加はできません）</small></td>
+          </tr>
+        </table>
+
+        <div class="cta-wrap">
+          <a href="#" class="btn-primary" onclick="alert('ここに実際の申込フォームや決済リンクを設定します'); return false;">チャレンジに申し込む</a>
+          <p style="margin-top: 16px; font-size: 13px; color: var(--text-sub);"><span class="tbd-tag">要確認：申込フォーム・決済URLを設定</span></p>
+        </div>
+      </div>
+
+      <div class="prose prose-center" style="margin-top: 40px;">
+        <p>最後に、もう一度だけ。</p>
+        <p style="font-weight: 700; color: var(--navy-deep); font-size: 18px;">あなたは、この3ヶ月をどんな自分で過ごしたいですか？</p>
+        <p>あなたと一緒に実験できる時間を、心から楽しみにしています。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>量子論をつかって人生をひらく 3ヶ月実践チャレンジ ／ 講師：神代 敬子（たかこ）</p>
+  </footer>
+
+</body>
+</html>
